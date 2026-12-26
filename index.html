@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A little Christmas magic for Mariana</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#030b09;color:#f8e7bf}body{display:grid;place-items:center;font-family:Georgia,serif;overflow:hidden}.card{position:relative;width:min(100vw,65.45vh);height:min(100vh,152.78vw);isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%}.heading{position:absolute;top:9%;width:100%;text-align:center;pointer-events:none;animation:appear 2s 4s both}.eyebrow{font:clamp(8px,1.5vh,12px) Arial,sans-serif;letter-spacing:.24em;color:#aecca9}.heading h1{font-size:clamp(23px,5vh,52px);font-weight:400;font-style:italic;margin:16px 0 0}.name{font-size:clamp(34px,7vh,73px);font-style:italic;color:#efcf8d;margin-top:2px}.footer{position:absolute;top:87%;width:100%;text-align:center;animation:appear 2s 5s both}.footer p{margin:7px 8px;font-size:clamp(10px,1.65vh,18px);line-height:1.5;color:#bfd5c8}.footer small{font-size:clamp(9px,1.4vh,14px);color:#d6b876}.hint{position:absolute;top:95%;width:100%;text-align:center;color:#91afa0;font:clamp(9px,1.25vh,12px) Arial,sans-serif}.star{position:absolute;left:46%;top:30.5%;width:8%;aspect-ratio:1;border:0;background:transparent;color:#ffe4a0;font-size:clamp(25px,5.2vh,52px);padding:0;filter:drop-shadow(0 0 9px #f7c765);cursor:pointer;animation:appear 1s 2.5s both}.gifts{position:absolute;inset:0;pointer-events:none}.gift{position:absolute;width:9%;height:5%;background:var(--c);border:1px solid #ffffff25;border-radius:3px;box-shadow:inset -7px 0 #0002;cursor:pointer;pointer-events:auto;animation:appear 1s 3.5s both}.gift:before{content:'';position:absolute;left:40%;width:18%;height:100%;background:#efcd83}.gift:after{content:'⋈';position:absolute;left:-7%;top:-29%;width:114%;height:28%;border-radius:2px;background:var(--c);color:#ffe1a0;font:clamp(16px,3vh,30px) Georgia;line-height:.35;text-align:center;border-bottom:2px solid #f4d38d}.gift.open{transform:translateY(-7px) rotate(-4deg)}.gift.open:after{transform:translateY(-7px) rotate(8deg)}button{touch-action:manipulation}button:focus-visible{outline:2px solid #ffe5aa;outline-offset:5px}.cat{position:absolute;left:5%;top:72%;width:24%;padding:0;border:0;background:transparent;cursor:pointer;animation:appear 1s 4s both}.cat svg{display:block;width:100%;overflow:visible}.belly{transform-origin:80px 62px;animation:breathe 3.8s ease-in-out infinite}.zzz{font:14px Georgia;fill:#becfbf;animation:snooze 3s ease-in-out infinite}.bubble{position:absolute;top:57%;left:10%;width:80%;min-height:55px;text-align:center;padding:15px 18px;background:#10241feF;border:1px solid #c4a76a70;border-radius:15px;color:#ffebc5;box-shadow:0 8px 35px #0008;font-size:clamp(13px,2vh,20px);line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:3}.bubble.show{opacity:1;transform:translateY(0)}.replay{position:fixed;bottom:12px;right:12px;background:#10241f;color:#e2c990;border:1px solid #9a895b55;border-radius:22px;padding:8px 13px;font:12px Georgia;cursor:pointer}@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes breathe{50%{transform:scale(1.025,1.045)}}@keyframes snooze{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.9;transform:translateY(-7px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Keep accessible hit targets; the artwork is drawn as particles on the canvas. */
+.gift,.gift.open{background:transparent;border:0;box-shadow:none;transform:none}
+.gift:before,.gift:after{display:none}.cat svg{visibility:hidden}
+.star{color:transparent;filter:none}
+</style>
+<main class="card" aria-label="Interactive Christmas greeting for Mariana">
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="heading"><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div><h1>Merry Christmas</h1><div class="name">Mariana</div></header>
+<button class="star" title="Light up the tree" aria-label="Light up the tree and celebrate">★</button>
+<div class="gifts">
+<button class="gift" style="left:30%;top:76%;--c:#9a77bf" aria-label="Open the purple present"></button>
+<button class="gift" style="left:42%;top:78%;--c:#c26370" aria-label="Open the pink present"></button>
+<button class="gift" style="left:55%;top:77%;--c:#498cbb" aria-label="Open the blue present"></button>
+<button class="gift" style="left:68%;top:75%;--c:#40917b" aria-label="Open the green present"></button>
+<button class="gift" style="left:80%;top:77%;--c:#c18555" aria-label="Open Mariana’s special present"></button>
+</div>
+<button class="cat" aria-label="Wake the sleepy cat for a cute message" title="A message from the sleepy cat">
+<svg viewBox="0 0 170 105" role="img" aria-label="A curled-up sleeping cat"><ellipse cx="85" cy="91" rx="75" ry="10" fill="#b2d2bf" opacity=".12"/><g class="belly"><ellipse cx="88" cy="65" rx="58" ry="30" fill="#c8a27b"/><path d="M121 53 C162 65 149 99 102 86" fill="none" stroke="#a07855" stroke-width="16" stroke-linecap="round"/><path d="M73 41l5 15m12-17 3 15m13-12-1 12" stroke="#a07855" stroke-width="5" stroke-linecap="round"/></g><path d="M20 58 19 30 40 42 58 32 65 60" fill="#c8a27b"/><path d="m24 39 2 15 10-8m17-5-7 8 12 4" fill="#dda99a"/><ellipse cx="42" cy="65" rx="29" ry="24" fill="#d7b38b"/><path d="M23 63q7 7 14 0m11 0q7 7 13 0" stroke="#594538" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="m39 71 4 4 4-4" fill="#9f6e66"/><path d="m21 74-13-2m14 6-13 2m51-6 14-2m-15 6 14 2" stroke="#715d49" stroke-width="1.2"/><text class="zzz" x="28" y="22">z</text><text class="zzz" x="44" y="12" style="animation-delay:.6s">z</text></svg>
+</button>
+<div class="bubble" role="status" aria-live="polite" aria-atomic="true"></div>
+<footer class="footer"><p>Wishing you a joyful Christmas<br>and an awesome New Year!</p><small>From your friend, Karam ✧</small></footer>
+<div class="hint">Tap a gift, the star, or the sleepy cat ✧</div>
+</main>
+<button class="replay">↻ Replay</button>
+<script>
+'use strict';
+// Edit these lists to personalise the messages. Everything runs locally.
+const giftMessages=[
+'Hope your Christmas is full of laughs and good surprises! 🎁',
+'Wishing you cozy days and lots of happiness! ✨',
+'Here’s to more fun memories and inside jokes! 😄',
+'So glad we’re friends. Merry Christmas, Mariana! 🎄',
+'A special delivery for Mariana: good vibes, snacks, and an awesome New Year! 🌟'
+];
+const catMessages=[
+'Meowy Christmas, Mariana! 🐾',
+'You open the presents. I’ll guard the cookies. 🍪',
+'Holiday plans: nap, snack, repeat. 💤',
+'Sending you a tiny paw-five! 🐾',
+'You deserve a cozy blanket and zero homework. ✨',
+'Wake me up when the snacks arrive. 😴'
+];
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),card=document.querySelector('.card'),bubble=document.querySelector('.bubble');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=2512;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+const TAU=Math.PI*2,points=[],snow=[],confetti=[];
+const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+for(let i=0;i<3400;i++){
+ const v=rand(),a=rand()*TAU,r=(10+v*198)*(.73+.27*((v*9)%1))*(.78+rand()*.22);
+ points.push({x:Math.cos(a)*r,y:380+v*437,z:Math.sin(a)*r,c:rand()<.25?'#91dca5':'#36a575',s:.7+rand(),at:.3+v*2.4,p:rand()*TAU});
+}
+for(let i=0;i<680;i++){
+ const v=i/679,a=v*TAU*4.3,r=14+v*202;
+ points.push({x:Math.cos(a)*r,y:385+v*427,z:Math.sin(a)*r,c:i%3?'#edce85':'#eb8c91',s:1.7,at:2.6+v*1.3,p:rand()*TAU});
+}
+for(let j=0;j<32;j++){
+ const v=.12+rand()*.85,a=j*2.399,r=(12+v*201)*.94;
+ for(let k=0;k<18;k++){
+  const b=rand()*TAU,q=rand()*2-1,s=Math.sqrt(1-q*q)*6;
+  points.push({x:Math.cos(a)*r+Math.cos(b)*s,y:383+v*427+q*6,z:Math.sin(a)*r+Math.sin(b)*s,c:['#ffcd7a','#e6839f','#83c7ed'][j%3],s:1.6,at:3.5+v,p:rand()*TAU});
+ }
+}
+for(let i=0;i<80;i++)snow.push({x:rand()*720,y:rand()*1100,s:9+rand()*15,r:.6+rand()*1.1,p:rand()*TAU});
+
+// Match the tree's point-cloud texture rather than using solid illustrations.
+const details=[];
+function dot(x,y,c,s=1.2,at=3.7){details.push({x,y,c,s,at,p:rand()*TAU})}
+function line(x1,y1,x2,y2,c,spacing=2){const n=Math.ceil(Math.hypot(x2-x1,y2-y1)/spacing);for(let i=0;i<=n;i++)dot(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n,c)}
+function ellipse(cx,cy,rx,ry,c,n){for(let i=0;i<n;i++){const a=rand()*TAU,r=Math.sqrt(rand());dot(cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r,c,.7+rand()*.8)}}
+const boxes=[{x:216,y:836,c:'#a88bcd'},{x:302,y:858,c:'#d58999'},{x:396,y:847,c:'#7db4d6'},{x:490,y:825,c:'#75bb9b'},{x:576,y:847,c:'#d6ac75'}];
+boxes.forEach((b,index)=>{
+ const w=57,hh=45,depth=11;
+ for(let i=0;i<240;i++){
+  const x=rand()*w,y=rand()*hh;
+  dot(b.x+x,b.y+y,Math.abs(x-w/2)<3?'#f7d58e':b.c,.8+rand()*.6);
+ }
+ for(let i=0;i<95;i++){
+  const x=rand()*w,z=rand()*depth;dot(b.x+x+z,b.y-z,Math.abs(x-w/2)<3?'#f7d58e':b.c,1);
+ }
+ for(let i=0;i<70;i++){const z=rand()*depth;dot(b.x+w+z,b.y+rand()*hh-z,b.c,.8)}
+ for(let i=0;i<100;i++){const a=i/100*TAU;dot(b.x+w/2+Math.sin(a)*13,b.y-5-Math.abs(Math.sin(a*2))*9,'#e6c98e',1)}
+ line(b.x,b.y,b.x+w,b.y,b.c);line(b.x,b.y+hh,b.x+w,b.y+hh,b.c);
+});
+// Curled sleeping cat, with fur made of the same tiny glowing points.
+ellipse(113,863,66,27,'#bca181',620);
+ellipse(66,871,33,24,'#d6be96',320);
+for(let i=0;i<115;i++){
+ const y=rand()*25;dot(40+rand()*(y*.65),831+y,'#c3aa88',1);
+ dot(77+rand()*(y*.65),830+y,'#c3aa88',1);
+}
+for(let i=0;i<260;i++){
+ const a=-1.1+i/260*4.9;const r=30+rand()*6;
+ dot(133+Math.cos(a)*r,863+Math.sin(a)*r*.67,'#8c785f',1.1);
+}
+// Closed eyes and whiskers are sparse, bright dotted lines.
+for(const x of [48,73])for(let i=0;i<13;i++){const a=i/12*Math.PI;dot(x+i,870+Math.sin(a)*3,'#e8d8b8',.9)}
+line(58,880,63,883,'#e4c0ad');line(63,883,68,880,'#e4c0ad');
+line(42,880,24,877,'#a7b7a5',3);line(42,884,25,887,'#a7b7a5',3);
+line(84,879,101,876,'#a7b7a5',3);line(85,884,101,886,'#a7b7a5',3);
+// A dotted five-point star, matching the ornaments.
+for(let i=0;i<10;i++){
+ const a=-Math.PI/2+i*Math.PI/5,b=-Math.PI/2+(i+1)*Math.PI/5;
+ const ra=i%2?10:23,rb=i%2?23:10;
+ line(360+Math.cos(a)*ra,363+Math.sin(a)*ra,360+Math.cos(b)*rb,363+Math.sin(b)*rb,'#ffe1a0',1.8);
+}
+let start=performance.now(),last=0,celebrateUntil=0,catIndex=0,bubbleTimer,raf=0;
+function resize(){const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(card.clientWidth*d);canvas.height=Math.round(card.clientHeight*d)}
+addEventListener('resize',resize);resize();
+function say(message){clearTimeout(bubbleTimer);bubble.textContent=message;bubble.classList.add('show');bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),5500)}
+document.querySelectorAll('.gift').forEach((button,i)=>button.addEventListener('click',()=>{button.classList.add('open');say(giftMessages[i]);burst(245+i*85,850,20)}));
+document.querySelector('.cat').addEventListener('click',()=>say(catMessages[catIndex++%catMessages.length]));
+document.querySelector('.star').addEventListener('click',()=>{celebrateUntil=performance.now()+3500;burst(360,380,85);say('A little extra Christmas sparkle for you, Mariana! ✨')});
+function burst(x,y,count){if(reduced)return;for(let i=0;i<count&&confetti.length<150;i++){let a=rand()*TAU,v=1+rand()*4;confetti.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,c:['#f8d78d','#e98ea5','#85d6b1'][i%3]})}}
+document.querySelector('.replay').onclick=()=>{start=performance.now();confetti.length=0;celebrateUntil=0;catIndex=0;clearTimeout(bubbleTimer);bubble.classList.remove('show');document.querySelectorAll('.gift').forEach(b=>b.classList.remove('open'));for(const el of document.querySelectorAll('.heading,.footer,.star,.gift,.cat')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}};
+function draw(now){
+ raf=requestAnimationFrame(draw);if(now-last<32)return;const dt=Math.min((now-last)/16.67,3);last=now;
+ const t=reduced?10:(now-start)/1000,rotation=reduced?0:t*.13,co=Math.cos(rotation),si=Math.sin(rotation),boost=now<celebrateUntil;
+ ctx.setTransform(canvas.width/720,0,0,canvas.height/1100,0,0);
+ ctx.fillStyle='#030b09';ctx.fillRect(0,0,720,1100);
+ const g=ctx.createRadialGradient(360,650,20,360,650,440);g.addColorStop(0,boost?'#164330':'#0b281e');g.addColorStop(1,'#030b09');ctx.fillStyle=g;ctx.fillRect(0,0,720,1100);
+ for(const s of snow){ctx.globalAlpha=.2+.4*(.5+.5*Math.sin(t+s.p));ctx.fillStyle='#d2e1d5';ctx.fillRect(s.x+Math.sin(t*.3+s.p)*7,(s.y+t*s.s)%1100,s.r,s.r)}
+ ctx.globalAlpha=.18;ctx.fillStyle='#badccb';ctx.beginPath();ctx.ellipse(360,848,247,30,0,0,TAU);ctx.fill();
+ for(const p of points){const a=smooth((t-p.at)/.7);if(!a)continue;const x=p.x*co+p.z*si,z=-p.x*si+p.z*co,k=1+z/1700;ctx.globalAlpha=a*(.4+(z+230)/700)*(.85+.15*Math.sin(t*2+p.p));ctx.fillStyle=p.c;const size=p.s*(boost?1.5:1);ctx.fillRect(360+x*k,600+(p.y-600)*k+z*.1+(1-a)*20,size,size)}
+ 
+ for(const p of details){
+  const a=smooth((t-p.at)/.9);if(!a)continue;
+  const breathing=p.x<185&&p.y>825?Math.sin(t*1.5)*.7:0;
+  ctx.globalAlpha=a*(.58+.3*Math.sin(p.p+t*.7));ctx.fillStyle=p.c;
+  ctx.fillRect(p.x,p.y+breathing,p.s,p.s);
+ }
+ ctx.globalAlpha=1;
+ for(let i=confetti.length-1;i>=0;i--){const p=confetti[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.04*dt;p.life-=.008*dt;if(p.life<=0){confetti.splice(i,1);continue}ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,3,4)}ctx.globalAlpha=1;
+}
+// Pause drawing in hidden tabs to save battery.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(draw)}});
+raf=requestAnimationFrame(draw);
+</script>
+</html>
